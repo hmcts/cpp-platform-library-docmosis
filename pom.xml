@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+     <parent>
+        <groupId>uk.gov.moj.platform.libraries</groupId>
+        <artifactId>platform-libraries-parent-pom</artifactId>
+        <version>17.21.14</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>uk.gov.moj.cpp.docmosis</groupId>
+    <artifactId>docmosis-repackaging</artifactId>
+    <version>17.10.5-SNAPSHOT</version>
+
+    <properties>
+        <cpp.scm.project>cpp.platform.library.docmosis</cpp.scm.project>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.docmosis</groupId>
+            <artifactId>docmosis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <artifactSet>
+                                <excludes>
+                                    <exclude>org.json:json</exclude>
+                                </excludes>
+                            </artifactSet>
+                            <filters>
+                                <filter>
+                                    <artifact>com.docmosis:docmosis</artifact>
+                                    <excludes>
+                                        <exclude>org/json/**</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    <scm>
+        <connection>${cpp.scm.connection}</connection>
+        <developerConnection>${cpp.scm.developerConnection}</developerConnection>
+        <url>${cpp.scm.url}</url>
+        <tag>HEAD</tag>
+    </scm>
+</project>
